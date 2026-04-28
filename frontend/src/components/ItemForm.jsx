@@ -22,7 +22,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
     onSubmit({
       ...formData,
       price: Number(formData.price),
-      customerReviewCount: Number(formData.customerReviewCount), // ✅ Convert to Number
+      customerReviewCount: Number(formData.customerReviewCount), 
     });
   };
 
@@ -71,7 +71,7 @@ function ItemForm({ initialValues, onSubmit, submitText }) {
         onChange={handleChange}
       />
 
-      {/*  Customer Review Count */}
+      {/* Customer Review Count */}
       <label>Customer Review Count</label>
       <input
         type="number"

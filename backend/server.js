@@ -8,9 +8,16 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+// Updated CORS for production
+app.use(cors({
+  origin: process.env.FRONTEND_URL || "*",
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type"],
+}));
+
 app.use(express.json());
 
+// Health check route (Render needs this)
 app.get("/", (req, res) => {
   res.json({ message: "Item Manager API is running..." });
 });
